@@ -60,8 +60,8 @@ void F77_SUB(ehg169)(int*, int*, int*, int*, int*, int*,
                      double*, int*, double*, int*, int*, int*);
 void F77_SUB(ehg196)(int*, int*, double*, double*);
 void F77_SUB(ehg182)(int *i);
-void F77_SUB(ehg183a)(char *s, int *nc,int *i,int *n,int *inc);
-void F77_SUB(ehg184a)(char *s, int *nc, double *x, int *n, int *inc);
+void F77_SUB(ehg183a)(char *s, int *nc,int *i,int *n,int *inc, size_t s_len);
+void F77_SUB(ehg184a)(char *s, int *nc, double *x, int *n, int *inc, size_t s_len);
 
 
 void
@@ -457,7 +457,7 @@ F77_SUB(ehg182)(int *i)
     error_message = mess;
 }
 
-void F77_SUB(ehg183a)(char *s, int *nc, int *i, int *n,int *inc)
+void F77_SUB(ehg183a)(char *s, int *nc, int *i, int *n,int *inc, size_t s_len)
 {
     char mess[4000], num[20];
     int j;
@@ -472,7 +472,7 @@ void F77_SUB(ehg183a)(char *s, int *nc, int *i, int *n,int *inc)
     error_message = mess;
 }
 
-void F77_SUB(ehg184a)(char *s, int *nc, double *x, int *n, int *inc)
+void F77_SUB(ehg184a)(char *s, int *nc, double *x, int *n, int *inc, size_t s_len)
 {
     char mess[4000], num[30];
     int j;

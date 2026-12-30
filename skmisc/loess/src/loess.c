@@ -22,9 +22,9 @@ loess_(double *y, double *x_, int *size_info, double *weights, double *span,
        double *robust, double *divisor, int *parameter, int *a, double *xi,
        double *vert, double *vval);
 
-void F77_SUB(lowesw)(double*, int*, double*, double*);
+void F77_SUB(lowesw)(double*, int*, double*, int*);
 void F77_SUB(lowesp)(int*, double*, double*, double*,
-                     double*, double*, double*);
+                     double*, int*, double*);
 
 static void
 condition(char **surface, char *new_stat, char **trace_hat_in)
@@ -276,11 +276,11 @@ loess_(double *y, double *x_, int *size_info, double *weights, double *span,
             fitted_residuals[i] = y[i] - fitted_values[i];
         };
         if(j < (*iterations))
-            F77_SUB(lowesw)(fitted_residuals, &N, robust, temp);
+            F77_SUB(lowesw)(fitted_residuals, &N, robust, param_tmp);
     }
 
     if((*iterations) > 0) {
-        F77_SUB(lowesp)(&N, y, fitted_values, weights, robust, temp,
+        F77_SUB(lowesp)(&N, y, fitted_values, weights, robust, param_tmp,
 						pseudovalues);
         loess_raw(pseudovalues, x, weights, weights, &D, &N, span,
                   degree, &nonparametric, order_drop_sqr, &sum_drop_sqr,

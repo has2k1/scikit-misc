@@ -134,7 +134,7 @@ def patch_loessc_c(text: str) -> str:
     for name, last in CHARACTER_CALLBACKS.items():
         text = rewrite(
             text,
-            rf"(F77_SUB\({name}\)\([^)]*\*{last})\)",
+            rf"(F77_SUB\({name}\)\([^)]*\*{last}), size_t s_len\)",
             r"\1, int s_len)",
             2,
         )
